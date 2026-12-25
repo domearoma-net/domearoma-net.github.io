@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Amiri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-arabic-display: "Amiri", "Cormorant Garamond", serif;
+  --font-arabic-sans: "Tajawal", "Plus Jakarta Sans", sans-serif;
+
+  --color-obsidian: #050D09;
+  --color-obsidian-elevated: #0A1811;
+  --color-emerald-deep: #0B3B24;
+  --color-emerald-nocturne: #062114;
+  --color-champagne: #C5A25D;
+  --color-champagne-light: #DFC080;
+  --color-pearl: #F4EFE6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050D09;
+    color: #F4EFE6;
+  }
+
+  [dir="ltr"] body {
+    font-family: var(--font-sans);
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic-sans);
+  }
+}
+
+.font-luxury-display {
+  font-family: var(--font-display);
+}
+
+[dir="rtl"] .font-luxury-display {
+  font-family: var(--font-arabic-display);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #B8934A 0%, #EAD196 48%, #A6813B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.emerald-glass {
+  background: rgba(6, 20, 13, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.obsidian-panel {
+  background: linear-gradient(160deg, rgba(14, 31, 22, 0.94) 0%, rgba(7, 17, 12, 0.98) 100%);
+}
+
+/* Custom luxury range slider */
+input[type="range"].luxury-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(197, 162, 93, 0.25);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].luxury-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #DFC080;
+  border: 3px solid #050D09;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].luxury-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+/* Custom dark luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050D09;
+}
+::-webkit-scrollbar-thumb {
+  background: #143A26;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A25D;
+}
